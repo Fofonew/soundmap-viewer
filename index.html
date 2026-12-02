@@ -208,7 +208,7 @@ footer { color: var(--muted); font-size: 14px; margin-top: 64px; padding-top: 20
     <li><a href="#projet"><span>09</span>Projet</a></li>
     <li class="group">Salle intérieure</li>
     <li><a href="#salle"><span>S1</span>Salle et système</a></li>
-    <li><a href="#salle-resultats"><span>S2</span>Résultats et optimiseur</a></li>
+    <li><a href="#salle-resultats"><span>S2</span>Calcul, calage et fiches</a></li>
     <li class="group">Comprendre</li>
     <li><a href="#physique"><span>10</span>Aperçu ou GFPE</a></li>
     <li><a href="#classement"><span>11</span>Classement des sites</a></li>
@@ -468,36 +468,59 @@ footer { color: var(--muted); font-size: 14px; margin-top: 64px; padding-top: 20
   <span class="num">S1</span>
   <h2>Salle et système</h2>
   <figure class="shot"><img src="media/salle.webp" alt="Plan d'une salle : scène, dancefloor, subs en ligne avec leurs cotes, carte du grave" width="1100" height="707" loading="lazy"><figcaption>Plan de la salle, système et carte du grave.</figcaption></figure>
-  <p>Accueil → <em>Nouvelle salle</em> : nom et dimensions d'un rectangle de départ. Pendant l'essai, une salle compte comme un projet. Le panneau de gauche suit cinq étapes ; le plan 2D sert à tout éditer, la vue 3D à vérifier.</p>
+  <p>Accueil → <em>Nouvelle salle</em> : nom et dimensions d'un rectangle de départ. Pendant l'essai, une salle compte comme un projet. Le panneau de gauche suit six étapes, dans l'ordre du travail d'un technicien système : salle, public, système, calcul de salle, calage, fiches. Le plan 2D sert à tout éditer, la vue 3D à vérifier.</p>
   <div class="cols">
     <dl class="fields">
       <dt>01 Salle</dt><dd>Longueur, largeur, hauteur, ou <em>Dessiner le contour</em> pour un plan libre. Plafond plat ou en pente. Matériau du sol, du plafond, de tous les murs ou d'un mur cliqué sur le plan. Éléments : scène, gradins, poteau, mezzanine, porte, ouverture, bloc.</dd>
       <dt>02 Public et micros</dt><dd>Zones de public (dancefloor ou assis, densité, hauteur des oreilles, zone visée par l'optimiseur), micros virtuels (régie, centre du dancefloor), zones interdites aux enceintes.</dd>
     </dl>
     <dl class="fields">
-      <dt>03 Système</dt><dd>Même bibliothèque d'enceintes qu'en extérieur. Configurations de subs : ligne, arc par délais, cluster, gauche / droite, end-fire, cardioïde, milieux de murs, coins. Réglages par boîte : hauteur, azimut, site, délai, gain, polarité, passe-haut et passe-bas.</dd>
+      <dt>03 Système</dt><dd>Même bibliothèque d'enceintes qu'en extérieur. Configurations de subs : ligne, arc par délais, cluster, gauche / droite, end-fire, cardioïde, milieux de murs, coins. Réglages par boîte : hauteur, azimut, site, délai, gain, polarité, passe-haut et passe-bas. La carte affiche le champ direct en temps réel (voir plus bas).</dd>
       <dt>Scénarios</dt><dd>Plusieurs systèmes pour la même salle : <em>Dupliquer</em>, <em>Vide</em>, <em>Renommer</em>.</dd>
     </dl>
   </div>
   <p>Un clic sur un objet (scène, boîte, micro) affiche le gizmo : flèches X (rouge), Y (bleu) et Z (vert, hauteur), carré pour glisser dans le plan, anneau pour tourner (Maj : pas de 15°). Même gizmo en 3D. Raccourcis du mode extérieur : Ctrl/Maj + clic, double-clic pour le bloc, Maj + glisser pour une sélection par rectangle, flèches 10 cm (Maj 1 m, Ctrl 1 cm), Pg↑/Pg↓ pour la hauteur, R pour tourner de 15°, Ctrl + C / X / V / D, Suppr, Ctrl + Z, M pour le mètre, F pour cadrer. La barre de la sélection propose symétrie, miroir, aligner, répartir, réseau de copies, viser le public et poser au sol. Aimantation réglable dans la barre d'outils (Alt pour la désactiver). Un projet extérieur passe en salle par <em>Reprendre ce système dans une salle</em> (liste des enceintes).</p>
+  <h3>Carte directe en temps réel</h3>
+  <figure class="shot"><img src="media/salle-direct.webp" alt="Étape Système : carte du champ direct à 63 Hz devant une ligne de quatre subs" width="1100" height="707" loading="lazy"><figcaption>Étape Système : champ direct à 63 Hz, recalculé à chaque déplacement.</figcaption></figure>
+  <p>À l'étape Système, la carte montre le <em>champ direct</em> : les enceintes seules, sans murs ni réflexions, comme dans les logiciels de prédiction de systèmes. Elle se met à jour à chaque déplacement, rotation ou réglage, en quelques dizaines de millisecondes. Les boîtes s'additionnent avec leur phase : interférences entre subs, cardioïdes et end-fire sont visibles. Indicateurs : dB(A), dB(C), octaves de 31,5 Hz à 8 kHz, écart du grave à la moyenne, et dans <em>Autres…</em> une fréquence fine ou un tiers d'octave.</p>
+  <h3>Effets de la salle</h3>
+  <p>Pour voir ce que chaque paroi et chaque résonance fait au grave (salle rectangulaire à plafond plat). Tout décoché, <em>Champ libre</em> : les enceintes seules. Chaque case ajoute un effet à la carte en temps réel et à la courbe <em>Grave au public</em>, comparée au champ libre :</p>
+  <dl class="fields">
+    <dt>Réflexions</dt><dd>Mur derrière la sono (le grave rayonné vers l'arrière qui revient sur le système et le public), murs latéraux, mur du fond, sol, plafond : première réflexion de chaque paroi, selon son matériau.</dd>
+    <dt>Modes axiaux</dt><dd>Longueur (dans l'axe de tir), largeur, hauteur : résonances entre deux parois parallèles, à n·c / 2L, avec leurs ventres et leurs nœuds sur la carte. Les fréquences sont rappelées à côté de chaque case et en pointillés sur la courbe.</dd>
+    <dt>EQ du grave</dt><dd>Coupures proposées sur la courbe avec les effets, à appliquer aux subs.</dd>
+  </dl>
+  <p>Modèle simplifié (sources-images, jusqu'à 200 Hz) : les modes tangentiels et obliques, la réverbération et la géométrie exacte restent au calcul de salle (étape 04).</p>
+  <h3>Choisir une disposition</h3>
+  <figure class="shot"><img src="media/salle-comparatif.webp" alt="Comparatif des dispositions de subs : cartes vues de dessus par fréquence et polaires" width="1100" height="707" loading="lazy"><figcaption>Comparatif des dispositions : cartes en champ direct et polaire à 63 Hz.</figcaption></figure>
+  <dl class="fields">
+    <dt>Comparer les dispositions</dt><dd>Même modèle et même nombre de subs que le scénario, au nez de scène, dans chaque disposition type : cluster, ligne jointive et espacée, arc par délais, gauche / droite, cardioïde, end-fire. Une ligne par disposition, avec la vôtre en tête : carte du grave 35–110 Hz, jusqu'à cinq fréquences au choix, polaire à 63 Hz sur un cercle de 10 m. Chiffres : niveau moyen sur le public, écart entre places, arrière (scène, sinon 3 m derrière le système) ; la meilleure valeur est en orange. Têtes comprises en option.</dd>
+    <dt>Classer dans la salle</dt><dd>Cochez des dispositions : le calcul de salle complet de chacune ajoute la régularité entre places et la planéité du grave, modes et réflexions compris. Le projet n'est pas modifié.</dd>
+    <dt>Créer un scénario</dt><dd>Reprend une disposition, avec vos têtes, dans un nouveau scénario. <em>Exporter la fiche</em> produit le comparatif en HTML imprimable.</dd>
+    <dt>Aide au placement</dt><dd>L'optimiseur : stack disponible (subs et têtes), objectif (<em>Grave régulier</em>, <em>Couverture homogène</em>, <em>Compromis</em>), recherche libre le long des murs en option, système au nez de scène ou en un point choisi. Cinq propositions classées dans la salle, avec leurs mesures, avantages et inconvénients, distances entre subs et réglages. Un clic montre la proposition sur le plan ; <em>Appliquer comme nouveau scénario</em> la garde.</dd>
+  </dl>
 </section>
 
 <section class="doc" id="salle-resultats">
   <span class="num">S2</span>
-  <h2>Résultats et optimiseur</h2>
-  <h3>Calcul</h3>
-  <p>Le grave (jusqu'à 200 Hz) est calculé par un modèle ondulatoire de la salle : il fait apparaître les modes, avec leurs creux et leurs bosses place par place. Le médium et l'aigu viennent d'un modèle énergétique : son direct, premières réflexions et réverbération. Un nouveau calcul ne refait que les boîtes déplacées.</p>
+  <h2>Calcul, calage et fiches</h2>
+  <h3>04 Calcul de salle</h3>
+  <p>Le grave (jusqu'à 200 Hz) est calculé par un modèle ondulatoire de la salle : il fait apparaître les modes, avec leurs creux et leurs bosses place par place. Le médium et l'aigu viennent d'un modèle énergétique : son direct, premières réflexions et réverbération. Un nouveau calcul ne refait que les boîtes déplacées. Quand la salle ou le système change, un bandeau sur la carte le signale, avec <em>Recalculer</em>.</p>
   <dl class="fields">
-    <dt>Indicateurs</dt><dd>dB(A), dB(C), écart du grave à la moyenne (30–120 Hz), niveau ou écart à une fréquence choisie, bande de tiers d'octave, direct / réfléchi et clarté C80 à 1 kHz.</dd>
-    <dt>Grave</dt><dd><em>Régularité entre places</em> : écart-type du niveau, de 30 à 120 Hz. <em>Planéité</em> : irrégularité de la réponse moyenne. Bosses, creux, et modes propres d'une salle rectangulaire.</dd>
-    <dt>Réverbération</dt><dd>Durée par octave (Eyring et Sabine), public compris, volume, fréquence de Schroeder, distance critique.</dd>
+    <dt>Carte</dt><dd><em>Salle</em> (champ total) ou <em>Champ direct</em> (enceintes seules), au choix dans la barre au-dessus de la carte. Indicateurs : dB(A), dB(C), octaves, écart du grave à la moyenne ; dans <em>Autres…</em> : fréquence fine, tiers d'octave, raccord subs / têtes, direct / réfléchi et clarté C80 à 1 kHz. Le bouton ⚙ de la légende règle le rendu (dégradé, paliers ou cases), le pas et la plage. En 3D, la carte est posée au sol et suit gradins et estrades ; le calcul reste à hauteur d'oreille.</dd>
+    <dt>Public</dt><dd>Moyenne, minimum et maximum, dispersion de l'indicateur affiché sur le public ; réponse moyenne et aux micros.</dd>
+    <dt>Grave et modes</dt><dd><em>Régularité entre places</em> : écart-type du niveau, de 30 à 120 Hz. <em>Planéité</em> : irrégularité de la réponse moyenne. Bosses et creux. Modes axiaux par dimension (salle rectangulaire) : un clic affiche la forme du mode sur la carte, ventres et nœuds.</dd>
+    <dt>Réverbération</dt><dd>Durée par octave (Eyring et Sabine), public compris, volume, fréquence de Schroeder, distance critique. Au-delà de 4 s dans le médium, une alerte signale une salle trop réverbérante.</dd>
     <dt>Comparer</dt><dd>Deux scénarios côte à côte, à la même échelle de couleurs.</dd>
-    <dt>Analyse aux micros</dt><dd>Comme dans REW : réponse lissée, phase, chaque boîte, waterfall, réponse impulsionnelle, EDT et T20 du grave. <em>Alignement</em> : délai et polarité subs / têtes au micro choisi, sur le son direct. <em>EQ du grave</em> : coupures automatiques sur les bosses de la réponse moyenne, appliquées aux subs.</dd>
-    <dt>Fiche d'installation</dt><dd>HTML imprimable : plan coté (origine au coin rouge), réglages de chaque boîte, distances entre subs, cartes.</dd>
   </dl>
-  <h3>Optimiseur</h3>
-  <p>Stack disponible (subs et têtes), objectif (<em>Grave régulier</em>, <em>Couverture homogène</em>, <em>Compromis</em>), recherche libre le long des murs en option. Le système part du nez de scène, ou d'un point choisi sur le plan. Résultat : cinq propositions classées, chacune avec ses mesures comparées au scénario actuel, ses avantages et inconvénients, les distances entre subs et les délais, gains et polarités. Un clic montre la proposition sur le plan ; <em>Appliquer comme nouveau scénario</em> la garde.</p>
-  <div class="warn"><b>Limite</b>Matériaux tabulés (ordres de grandeur) ; dans le grave, les parois sont supposées à réaction locale. Une mesure dans la salle reste la référence.</div>
+  <h3>05 Calage</h3>
+  <p>Sur le calcul de salle, au micro de référence (placé à l'étape 02). <em>Alignement</em> : délai et polarité subs / têtes sur le son direct, avant / après, application en un clic. <em>EQ du grave</em> : coupures automatiques sur les bosses de la réponse moyenne, appliquées aux subs. Puis, comme dans REW : réponse lissée, phase, chaque boîte, waterfall, réponse impulsionnelle, EDT et T20 du grave. Chaque réglage appliqué modifie le système ; relancez le calcul pour voir son effet sur toute la salle.</p>
+  <h3>06 Fiches</h3>
+  <dl class="fields">
+    <dt>Fiche d'installation et de calage</dt><dd>HTML imprimable : plan coté (origine au coin rouge), réglages de chaque boîte, distances entre subs, <em>groupes de sortie</em> (boîtes aux réglages identiques, une sortie du processeur chacune : délai, polarité, gain, filtres, cloches de l'EQ, distance et temps de vol jusqu'au point de référence), cartes salle et champ direct côte à côte, liste de contrôle au montage. Le comparatif des dispositions peut être joint en annexe.</dd>
+    <dt>Comparatif des dispositions</dt><dd>La même fenêtre qu'à l'étape Système, avec son export.</dd>
+  </dl>
+  <div class="warn"><b>Limite</b>Matériaux tabulés (ordres de grandeur) ; dans le grave, les parois sont supposées à réaction locale. Le champ direct ignore les parois : il juge la couverture du système, pas le son dans la salle. Une mesure dans la salle reste la référence.</div>
 </section>
 
 <section class="doc" id="physique">
