@@ -206,6 +206,9 @@ footer { color: var(--muted); font-size: 14px; margin-top: 64px; padding-top: 20
     <li><a href="#impact"><span>07</span>Impact</a></li>
     <li><a href="#dim"><span>08</span>Dimensionnement</a></li>
     <li><a href="#projet"><span>09</span>Projet</a></li>
+    <li class="group">Salle intérieure</li>
+    <li><a href="#salle"><span>S1</span>Salle et système</a></li>
+    <li><a href="#salle-resultats"><span>S2</span>Résultats et optimiseur</a></li>
     <li class="group">Comprendre</li>
     <li><a href="#physique"><span>10</span>Aperçu ou GFPE</a></li>
     <li><a href="#classement"><span>11</span>Classement des sites</a></li>
@@ -226,6 +229,7 @@ footer { color: var(--muted); font-size: 14px; margin-top: 64px; padding-top: 20
     <a href="#systeme"><b>Système</b><span>Blocs, sélection, raccourcis.</span></a>
     <a href="#physique"><b>Aperçu ou GFPE</b><span>Pourquoi les deux cartes diffèrent.</span></a>
     <a href="#fichiers"><b>Fichiers</b><span>Projets, zones, mises à jour.</span></a>
+    <a href="#salle"><b>Salle intérieure</b><span>Grave, réverbération, placement optimisé.</span></a>
   </div>
 </header>
 
@@ -458,6 +462,42 @@ footer { color: var(--muted); font-size: 14px; margin-top: 64px; padding-top: 20
     </dl>
   </div>
   <p><em>Enregistrer sous…</em> / <em>Ouvrir…</em> : fichiers <code>.smproj</code>. Le projet est aussi enregistré automatiquement dans le dossier de la zone.</p>
+</section>
+
+<section class="doc" id="salle">
+  <span class="num">S1</span>
+  <h2>Salle et système</h2>
+  <figure class="shot"><img src="media/salle.webp" alt="Plan d'une salle : scène, dancefloor, subs en ligne avec leurs cotes, carte du grave" width="1100" height="707" loading="lazy"><figcaption>Plan de la salle, système et carte du grave.</figcaption></figure>
+  <p>Accueil → <em>Nouvelle salle</em> : nom et dimensions d'un rectangle de départ. Pendant l'essai, une salle compte comme un projet. Le panneau de gauche suit cinq étapes ; le plan 2D sert à tout éditer, la vue 3D à vérifier.</p>
+  <div class="cols">
+    <dl class="fields">
+      <dt>01 Salle</dt><dd>Longueur, largeur, hauteur, ou <em>Dessiner le contour</em> pour un plan libre. Plafond plat ou en pente. Matériau du sol, du plafond, de tous les murs ou d'un mur cliqué sur le plan. Éléments : scène, gradins, poteau, mezzanine, porte, ouverture, bloc.</dd>
+      <dt>02 Public et micros</dt><dd>Zones de public (dancefloor ou assis, densité, hauteur des oreilles, zone visée par l'optimiseur), micros virtuels (régie, centre du dancefloor), zones interdites aux enceintes.</dd>
+    </dl>
+    <dl class="fields">
+      <dt>03 Système</dt><dd>Même bibliothèque d'enceintes qu'en extérieur. Configurations de subs : ligne, arc par délais, cluster, gauche / droite, end-fire, cardioïde, milieux de murs, coins. Réglages par boîte : hauteur, azimut, site, délai, gain, polarité, passe-haut et passe-bas.</dd>
+      <dt>Scénarios</dt><dd>Plusieurs systèmes pour la même salle : <em>Dupliquer</em>, <em>Vide</em>, <em>Renommer</em>.</dd>
+    </dl>
+  </div>
+  <p>Un clic sur un objet (scène, boîte, micro) affiche le gizmo : flèches X (rouge), Y (bleu) et Z (vert, hauteur), carré pour glisser dans le plan, anneau pour tourner (Maj : pas de 15°). Même gizmo en 3D. Raccourcis du mode extérieur : Ctrl/Maj + clic, double-clic pour le bloc, Maj + glisser pour une sélection par rectangle, flèches 10 cm (Maj 1 m, Ctrl 1 cm), Pg↑/Pg↓ pour la hauteur, R pour tourner de 15°, Ctrl + C / X / V / D, Suppr, Ctrl + Z, M pour le mètre, F pour cadrer. La barre de la sélection propose symétrie, miroir, aligner, répartir, réseau de copies, viser le public et poser au sol. Aimantation réglable dans la barre d'outils (Alt pour la désactiver). Un projet extérieur passe en salle par <em>Reprendre ce système dans une salle</em> (liste des enceintes).</p>
+</section>
+
+<section class="doc" id="salle-resultats">
+  <span class="num">S2</span>
+  <h2>Résultats et optimiseur</h2>
+  <h3>Calcul</h3>
+  <p>Le grave (jusqu'à 200 Hz) est calculé par un modèle ondulatoire de la salle : il fait apparaître les modes, avec leurs creux et leurs bosses place par place. Le médium et l'aigu viennent d'un modèle énergétique : son direct, premières réflexions et réverbération. Un nouveau calcul ne refait que les boîtes déplacées.</p>
+  <dl class="fields">
+    <dt>Indicateurs</dt><dd>dB(A), dB(C), écart du grave à la moyenne (30–120 Hz), niveau ou écart à une fréquence choisie, bande de tiers d'octave, direct / réfléchi et clarté C80 à 1 kHz.</dd>
+    <dt>Grave</dt><dd><em>Régularité entre places</em> : écart-type du niveau, de 30 à 120 Hz. <em>Planéité</em> : irrégularité de la réponse moyenne. Bosses, creux, et modes propres d'une salle rectangulaire.</dd>
+    <dt>Réverbération</dt><dd>Durée par octave (Eyring et Sabine), public compris, volume, fréquence de Schroeder, distance critique.</dd>
+    <dt>Comparer</dt><dd>Deux scénarios côte à côte, à la même échelle de couleurs.</dd>
+    <dt>Analyse aux micros</dt><dd>Comme dans REW : réponse lissée, phase, chaque boîte, waterfall, réponse impulsionnelle, EDT et T20 du grave. <em>Alignement</em> : délai et polarité subs / têtes au micro choisi, sur le son direct. <em>EQ du grave</em> : coupures automatiques sur les bosses de la réponse moyenne, appliquées aux subs.</dd>
+    <dt>Fiche d'installation</dt><dd>HTML imprimable : plan coté (origine au coin rouge), réglages de chaque boîte, distances entre subs, cartes.</dd>
+  </dl>
+  <h3>Optimiseur</h3>
+  <p>Stack disponible (subs et têtes), objectif (<em>Grave régulier</em>, <em>Couverture homogène</em>, <em>Compromis</em>), recherche libre le long des murs en option. Le système part du nez de scène, ou d'un point choisi sur le plan. Résultat : cinq propositions classées, chacune avec ses mesures comparées au scénario actuel, ses avantages et inconvénients, les distances entre subs et les délais, gains et polarités. Un clic montre la proposition sur le plan ; <em>Appliquer comme nouveau scénario</em> la garde.</p>
+  <div class="warn"><b>Limite</b>Matériaux tabulés (ordres de grandeur) ; dans le grave, les parois sont supposées à réaction locale. Une mesure dans la salle reste la référence.</div>
 </section>
 
 <section class="doc" id="physique">
